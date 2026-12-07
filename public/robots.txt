@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.mgsynergy.co.uk/sitemap.xml

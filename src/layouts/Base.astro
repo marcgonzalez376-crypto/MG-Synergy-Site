@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Mark from '../components/Mark.astro';
+const {
+  title = 'Growth Automations & Web Design Cardiff | MG Synergy',
+  description = 'Missed-call text-back, appointment reminders and review requests for local businesses in Cardiff and South Wales. Set up in 7 days. Book a free 15-minute call.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+  <meta name="theme-color" content="#0F1E33" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'MG Synergy',
+    legalName: 'MG Synergy', url: 'https://www.mgsynergy.co.uk', email: 'info@mgsynergy.co.uk',
+    logo: 'https://www.mgsynergy.co.uk/icon-512.png', areaServed: 'Cardiff and South Wales',
+    address: { '@type': 'PostalAddress', addressLocality: 'Cardiff', addressCountry: 'GB' },
+  })} />
+  {cfToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/"><Mark size={34} />MG Synergy</a>
+      <div class="nav-links">
+        <a href="/#kits">Growth Kits</a>
+        <a href="/#builds">Web &amp; app builds</a>
+        <a href="/#faq">FAQ</a>
+        <a class="btn btn-primary" href="/#contact">Book a 15-min call</a>
+      </div>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="stack" style="gap:4px">
+        <a class="brand" href="/" style="font-size:20px"><Mark size={26} />MG Synergy</a>
+        <span>MG Synergy is the trading name of Marc SURNAME_TBC, sole trader</span>
+        <span>46 Pennyroyal Close, St Mellons, Cardiff, CF3 0MA</span>
+      </div>
+      <div class="footer-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/cookies">Cookies</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:info@mgsynergy.co.uk">Email us</a>
+        <!-- Zara: add social links once accounts exist -->
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

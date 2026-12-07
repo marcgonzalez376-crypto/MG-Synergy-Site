@@ -1,0 +1,80 @@
+---
+layout: ../layouts/Legal.astro
+title: Privacy Policy
+updated: 30 November 2026
+---
+
+# Privacy Policy
+
+**Last updated: 30 November 2026**
+
+This policy explains how MG Synergy ("MG Synergy", "we", "us") collects and uses personal data when you visit mgsynergy.co.uk, contact us, or become a client.
+
+## 1. Who we are
+
+MG Synergy, the trading name of Marc SURNAME_TBC, a sole trader.
+Business address: 46 Pennyroyal Close, St Mellons, Cardiff, CF3 0MA.
+Email: info@mgsynergy.co.uk
+
+For the personal data described in this policy, we are the **controller**. When we run automations for a client (for example, texting their customers), we act as the client's **processor** — see section 8.
+
+## 2. What we collect
+
+| From | Data | Why |
+|---|---|---|
+| Contact form | Name, business name, phone, email, service you're interested in, your message | To reply to your enquiry and arrange a call |
+| Clients | Contact details of your staff, billing details, business information, call and booking data needed to run your Growth Kit | To deliver the service, invoice you, and report results |
+| Website visitors | Anonymous usage statistics (pages viewed, device type, country) via Cloudflare Web Analytics. No cookies, no personal profile | To understand how the site is used |
+| Email | Anything you send to us | To reply and keep a record of our conversation |
+
+We do not collect special category data and we do not knowingly collect data from children.
+
+## 3. Our lawful bases
+
+- **Contract** — to deliver the services you've signed up to, or to take steps you've asked for before signing up (e.g. a quote).
+- **Legitimate interests** — to reply to enquiries, follow up with business contacts, keep our systems secure and improve our services. We balance these against your rights and you can object at any time.
+- **Legal obligation** — to keep financial records for HMRC.
+
+## 4. Who we share data with
+
+We only share data with suppliers who help us run the business, under contracts that protect it:
+
+| Supplier | Purpose | Location |
+|---|---|---|
+| Cloudflare | Website hosting and cookie-free analytics | Global (US company) |
+| IONOS | Email | UK / EU |
+| n8n | Running our automations (form replies, reminders, reports) | EU |
+| Supabase | Secure database for leads and client data | UK / EU region |
+| Twilio | Sending and receiving text messages | US / global |
+| Stripe (if you pay by card) | Payments | UK / EU / US |
+
+We never sell your data or share it for marketing.
+
+## 5. International transfers
+
+Some suppliers (Cloudflare, Twilio, Stripe) may process data outside the UK. Where they do, we rely on UK adequacy regulations (including the UK Extension to the EU–US Data Privacy Framework) or the UK International Data Transfer Addendum to protect it.
+
+## 6. How long we keep it
+
+- **Enquiries that don't become clients:** 12 months from our last contact.
+- **Client and financial records:** 6 years after the end of the tax year they relate to (HMRC requirement).
+- **Our clients' customers' phone numbers and message logs:** deleted within 30 days of the client's service ending.
+- **Analytics:** aggregated and anonymous.
+
+## 7. Your rights
+
+You have the right to: access your data; have it corrected; have it deleted; restrict or object to how we use it; and receive it in a portable format. To use any of these, email info@mgsynergy.co.uk. We'll respond within one month.
+
+If you're unhappy with how we've handled your data, please tell us first. You can also complain to the Information Commissioner's Office (ico.org.uk, 0303 123 1113).
+
+## 8. If you're a customer of one of our clients
+
+If you received a text from a business that uses MG Synergy (for example, a reply to a missed call, an appointment reminder or a review request), that business is responsible for your data and we process it on their behalf. Please contact the business directly. Reply **STOP** to any text to opt out of further messages.
+
+## 9. Security
+
+Data is stored with reputable providers using encryption in transit, access controls and two-factor authentication on our accounts. Only people who need access to deliver the service have it.
+
+## 10. Changes
+
+We'll post any changes on this page and update the date at the top.
