@@ -1,13 +1,13 @@
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/space-grotesk/600.css';
-@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/work-sans/400.css';
+@import '@fontsource/work-sans/600.css';
+@import '@fontsource/work-sans/700.css';
 
 :root {
-  --ink: #0F1E33; --navy-600: #1B3A5C; --amber: #F2A20C; --amber-tint: #FCEFD2;
-  --signal: #157A55; --surface: #F7F5F0; --surface-raised: #FFFFFF;
-  --muted: #566170; --muted-on-ink: #C9D2DE; --line: #E2DED5; --error: #B42318;
-  --display: 'Space Grotesk', system-ui, sans-serif; --sans: 'Inter', system-ui, sans-serif;
+  /* MG Synergy brand: red #E30613, blue #2F6FA7, charcoal #2C3338 */
+  --ink: #2C3338; --navy-600: #2F6FA7; --amber: #E30613; --amber-tint: #FDECEC;
+  --signal: #157A55; --surface: #F7F7F7; --surface-raised: #FFFFFF;
+  --muted: #566170; --muted-on-ink: #C9D2DE; --line: #E3E4E6; --error: #B42318;
+  --display: 'Work Sans', system-ui, sans-serif; --sans: 'Work Sans', system-ui, sans-serif;
   --r-sm: 6px; --r-md: 12px; --r-pill: 999px;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -17,7 +17,7 @@ img, svg, video { max-width: 100%; display: block; }
 a { color: var(--ink); }
 a:hover { color: var(--navy-600); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.on-ink :focus-visible { outline-color: var(--amber); }
+.on-ink :focus-visible { outline-color: #FFFFFF; }
 h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.01em; }
 h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.07; font-weight: 700; }
 h2 { font-size: clamp(28px, 3.5vw, 40px); line-height: 1.1; font-weight: 700; }
@@ -41,8 +41,8 @@ p { margin: 0; }
 .fix { font-weight: 600; color: var(--signal); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: var(--r-md); font: 600 16px/1 var(--sans); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
-.btn-primary { background: var(--amber); color: var(--ink); }
-.btn-primary:hover { background: #E09400; color: var(--ink); }
+.btn-primary { background: var(--amber); color: #FFFFFF; }
+.btn-primary:hover { background: #B8050F; color: #FFFFFF; }
 .btn-secondary { border-color: var(--ink); color: var(--ink); background: transparent; }
 .btn-secondary:hover { background: var(--ink); color: var(--surface); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 16px; }
