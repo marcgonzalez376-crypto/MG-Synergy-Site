@@ -12,7 +12,7 @@ This policy explains how MG Synergy ("MG Synergy", "we", "us") collects and uses
 
 ## 1. Who we are
 
-MG Synergy, the trading name of Marc SURNAME_TBC, a sole trader.
+MG Synergy, the trading name of Marc Gonzalez, a sole trader.
 Business address: 46 Pennyroyal Close, St Mellons, Cardiff, CF3 0MA.
 Email: info@mgsynergy.co.uk
 
