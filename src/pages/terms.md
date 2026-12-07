@@ -8,7 +8,7 @@ updated: 30 November 2026
 
 **Last updated: 30 November 2026**
 
-These terms apply to all services provided by MG Synergy, the trading name of Marc Gonzalez, a sole trader, of 46 Pennyroyal Close, St Mellons, Cardiff, CF3 0MA ("MG Synergy", "we", "us") to a business customer ("you"). Our services are for businesses only, not consumers.
+These terms apply to all services provided by MG Synergy, the trading name of Marc Gonzalez, a sole trader, of 46 Pennyroyal Close, St Mellons, Cardiff, CF3 0MA, email info@mgsynergy.co.uk ("MG Synergy", "we", "us") to a business customer ("you"). Our services are for businesses only, not consumers.
 
 ## 1. The agreement
 
