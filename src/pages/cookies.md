@@ -30,4 +30,4 @@ You can block or delete cookies in your browser settings. Blocking the security 
 
 ## Contact
 
-Questions: info@mgsynergy.co.uk. See also our [Privacy Policy](/privacy).
+Questions: <a class="em" data-e="ku.oc.ygrenysgm@ofni" href="/privacy#1-who-we-are">info [at] mgsynergy.co.uk</a>. See also our [Privacy Policy](/privacy).

@@ -14,7 +14,7 @@ This policy explains how MG Synergy ("MG Synergy", "we", "us") collects and uses
 
 MG Synergy, the trading name of Marc Gonzalez, a sole trader.
 Business address: 46 Pennyroyal Close, St Mellons, Cardiff, CF3 0MA.
-Email: info@mgsynergy.co.uk
+Email: <a class="em" data-e="ku.oc.ygrenysgm@ofni" href="/privacy#1-who-we-are">info [at] mgsynergy.co.uk</a>
 
 For the personal data described in this policy, we are the **controller**. When we run automations for a client (for example, texting their customers), we act as the client's **processor** — see section 8.
 
@@ -64,7 +64,7 @@ Some suppliers (Cloudflare, Twilio, Stripe) may process data outside the UK. Whe
 
 ## 7. Your rights
 
-You have the right to: access your data; have it corrected; have it deleted; restrict or object to how we use it; and receive it in a portable format. To use any of these, email info@mgsynergy.co.uk. We'll respond within one month.
+You have the right to: access your data; have it corrected; have it deleted; restrict or object to how we use it; and receive it in a portable format. To use any of these, email <a class="em" data-e="ku.oc.ygrenysgm@ofni" href="/privacy#1-who-we-are">info [at] mgsynergy.co.uk</a>. We'll respond within one month.
 
 If you're unhappy with how we've handled your data, please tell us first. You can also complain to the Information Commissioner's Office (ico.org.uk, 0303 123 1113).
 
