@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 const {
-  title = 'Growth Automations & Web Design Cardiff | MG Synergy',
-  description = 'Missed-call text-back, appointment reminders and review requests for local businesses in Cardiff and South Wales. Set up in 7 days. Book a free 15-minute call.',
+  title = 'Missed Call Text Back Cardiff | MG Synergy Growth Kit',
+  description = 'Never lose a job to a missed call. Automatic text-back, booking reminders and Google review requests for Cardiff garages, salons and trades. Websites and apps too. Book a free call.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
@@ -41,7 +41,7 @@ const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
         <a href="/#kits">Growth Kits</a>
         <a href="/#builds">Web &amp; app builds</a>
         <a href="/#faq">FAQ</a>
-        <a class="btn btn-primary" href="/#contact">Book a 15-min call</a>
+        <a class="btn btn-primary" href="https://calendly.com/mgsynergy-cardiff/free-call" target="_blank" rel="noopener">Book a free call</a>
       </div>
     </nav>
   </header>

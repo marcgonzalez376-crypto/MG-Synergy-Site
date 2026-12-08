@@ -22,7 +22,7 @@ For the personal data described in this policy, we are the **controller**. When 
 
 | From | Data | Why |
 |---|---|---|
-| Contact form | Name, business name, phone, email, service you're interested in, your message | To reply to your enquiry and arrange a call |
+| Call bookings and enquiries | Name, business name, phone, email, service you're interested in, anything you tell us when booking or emailing | To arrange and hold your call and reply to your enquiry |
 | Clients | Contact details of your staff, billing details, business information, call and booking data needed to run your Growth Kit | To deliver the service, invoice you, and report results |
 | Website visitors | Anonymous usage statistics (pages viewed, device type, country) via Cloudflare Web Analytics. No cookies, no personal profile | To understand how the site is used |
 | Email | Anything you send to us | To reply and keep a record of our conversation |
@@ -43,9 +43,10 @@ We only share data with suppliers who help us run the business, under contracts 
 |---|---|---|
 | Cloudflare | Website hosting and cookie-free analytics | Global (US company) |
 | IONOS | Email | UK / EU |
-| n8n | Running our automations (form replies, reminders, reports) | EU |
+| n8n | Running our automations (reminders, replies, reports) | EU |
 | Supabase | Secure database for leads and client data | UK / EU region |
 | Twilio | Sending and receiving text messages | US / global |
+| Calendly | Booking calls with us | US (with safeguards) |
 | Stripe (if you pay by card) | Payments | UK / EU / US |
 
 We never sell your data or share it for marketing.

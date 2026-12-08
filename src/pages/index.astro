@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 
 // Max: drop the demo video in /public as demo.mp4 (+ demo-poster.jpg) and set this to true.
 const HAS_DEMO_VIDEO = true;
+const CAL = 'https://calendly.com/mgsynergy-cardiff/free-call';
+const cal = (what) => `${CAL}?a1=${encodeURIComponent(what)}`;
+const sectors = ['Garages & MOT centres','Barbers & hair salons','Beauty & nail salons','Plumbers & electricians','Builders & roofers','Dog groomers','Cleaners & window cleaners','Physios & personal trainers','Driving instructors'];
 
 const tick = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#157A55" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>`;
 
@@ -16,7 +19,9 @@ const kits = [
 ];
 
 const faqs = [
-  ['Do I need to change my phone number?', 'No. You keep your number — missed calls are forwarded to the text-back system behind the scenes.'],
+  ['Do I have to change my phone number?', 'No. Customers keep calling your usual number. We set your phone to pass any call you miss to the Growth Kit, which texts the caller straight back. It takes a few minutes to set up, and you can switch it off any time.'],
+  ['What does it cost to text customers?', "Texts are included in your monthly price, up to your plan's allowance (200, 500 or 800 a month). Extra texts are 10p each, and we'll tell you before you get near your limit."],
+  ['How long does setup take?', 'Usually under a week from our first call.'],
   ['Do I have to learn new software?', "No. Everything runs automatically. You'll get texts or emails when something needs you, plus a monthly report."],
   ['What happens after 3 months?', "You carry on month to month and can cancel with 30 days' notice. No exit fees."],
   ['Who looks after my account?', 'You get a named contact, and your systems are monitored daily with a results report every month.'],
@@ -53,6 +58,15 @@ const faqs = [
           </>
         )}
       </div>
+    </div>
+  </section>
+
+  <section id="who" class="section section-white">
+    <div class="wrap stack">
+      <h2>Built for Cardiff businesses that run on calls and bookings</h2>
+      <p class="muted">Missed-call text-back, booking reminders and Google review requests for local businesses across Cardiff and South Wales.</p>
+      <ul class="sectors">{sectors.map((x) => <li>{x}</li>)}</ul>
+      <p class="muted">Not on the list? If your phone rings and your diary matters, the Growth Kit will work for you.</p>
     </div>
   </section>
 
@@ -94,11 +108,11 @@ const faqs = [
               {k.items.map((i) => <li><Fragment set:html={tick} />{i}</li>)}
               <li class="small muted">{k.cap}</li>
             </ul>
-            <a class:list={['btn', k.featured ? 'btn-primary' : 'btn-secondary']} href="#contact" data-kit={k.name}>{k.cta}</a>
+            <a class:list={['btn', k.featured ? 'btn-primary' : 'btn-secondary']} href={cal('Growth Kit – ' + k.name)} target="_blank" rel="noopener">{k.cta}</a>
           </div>
         ))}
       </div>
-      <p class="small muted">Extra texts above your plan: 6p each. Prices exclude VAT where applicable (we're not currently VAT registered).</p>
+      <p class="small muted">Texts are included up to your plan's allowance; extra texts are 10p each. Prices exclude VAT where applicable (we're not currently VAT registered).</p>
     </div>
   </section>
 
@@ -107,7 +121,7 @@ const faqs = [
       <h2>Win back one customer in 30 days — or next month is free.</h2>
       <div class="stack" style="gap:24px">
         <p class="lead">If the text-back hasn't recovered at least one missed customer in your first 30 days, we don't charge you for month two. <a href="/terms#6-our-guarantee">Guarantee terms</a>.</p>
-        <a class="btn btn-primary" style="align-self:flex-start" href="#contact">Book a 15-min call</a>
+        <a class="btn btn-primary" style="align-self:flex-start" href={CAL} target="_blank" rel="noopener">Book a free call</a>
       </div>
     </div>
   </section>
@@ -139,7 +153,7 @@ const faqs = [
             <p><strong>What we need from you:</strong> your logo, photos (or we can source them), a few lines about each service, and access to your domain.</p>
             <p><strong>Included:</strong> mobile-first design, enquiry or booking forms, basic SEO and Google setup, privacy and cookie pages, secure hosting setup, and 30 days of fixes after launch.</p>
           </details>
-          <a href="#contact" data-kit="Web build">Get a quote →</a>
+          <a href={cal('Web build')} target="_blank" rel="noopener">Book a call for a quote →</a>
         </div>
         <div class="card">
           <h3>App builds</h3>
@@ -163,7 +177,7 @@ const faqs = [
             <p><strong>What we need from you:</strong> examples of how you work today (forms, spreadsheets, booking sheets), your branding, and a few people who can try the preview.</p>
             <p><strong>Included:</strong> secure logins, an admin area for you, mobile-friendly screens, GDPR-ready data handling, and 30 days of fixes after launch. Monthly support covers hosting, backups and small updates.</p>
           </details>
-          <a href="#contact" data-kit="App build">Get a quote →</a>
+          <a href={cal('App build')} target="_blank" rel="noopener">Book a call for a quote →</a>
         </div>
       </div>
     </div>
@@ -192,31 +206,14 @@ const faqs = [
   <section id="contact" class="section on-ink">
     <div class="wrap split" style="align-items:start">
       <div class="stack">
-        <h2>Book a 15-minute call</h2>
-        <p class="lead">Tell us a bit about your business. We'll reply within minutes and call you within one working day.</p>
+        <h2>Book a free 15-minute call</h2>
+        <p class="lead">Tell us a bit about your business when you book, and Marc will call you at the time you choose.</p>
         <p class="small muted">Or email <a href="mailto:info@mgsynergy.co.uk">info@mgsynergy.co.uk</a></p>
       </div>
-      <form id="contact-form" class="form" novalidate>
-        <label class="field">Name<input name="name" type="text" autocomplete="name" required /></label>
-        <label class="field">Business name<input name="business" type="text" autocomplete="organization" required /></label>
-        <label class="field">Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
-        <label class="field">Email<input name="email" type="email" autocomplete="email" required /></label>
-        <label class="field">Interested in
-          <select name="interest" id="interest">
-            <option>Growth Kit — Starter</option>
-            <option selected>Growth Kit — Growth</option>
-            <option>Growth Kit — Pro</option>
-            <option>Not sure yet</option>
-            <option>Web build</option>
-            <option>App build</option>
-          </select>
-        </label>
-        <label class="field">Anything we should know? (optional)<textarea name="message"></textarea></label>
-        <label class="hp" aria-hidden="true">Leave blank<input name="company_website" type="text" tabindex="-1" autocomplete="off" /></label>
-        <label class="check"><input name="consent" type="checkbox" required /><span>I agree to MG Synergy contacting me about my enquiry, as set out in the <a href="/privacy">privacy policy</a>.</span></label>
-        <button class="btn btn-primary" type="submit">Send</button>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
+      <div class="stack" style="gap:16px">
+        <a class="btn btn-primary" href={CAL} target="_blank" rel="noopener">Choose a time for your free call</a>
+        <p class="small muted">Pick a slot that suits you and Marc will ring you. No hard sell, just a look at where you could win more work.</p>
+      </div>
     </div>
   </section>
 </Base>
@@ -245,48 +242,3 @@ const faqs = [
   }
 </script>
 
-<script define:vars={{ webhook: import.meta.env.PUBLIC_FORM_WEBHOOK || '' }}>
-  const form = document.getElementById('contact-form');
-  const status = form.querySelector('.form-status');
-  const select = document.getElementById('interest');
-
-  // Package buttons preselect the dropdown
-  document.querySelectorAll('[data-kit]').forEach((a) => a.addEventListener('click', () => {
-    const k = a.dataset.kit;
-    const match = [...select.options].find((o) => o.text.endsWith(k) || o.text === k);
-    if (match) select.value = match.text;
-  }));
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.className = 'form-status';
-    if (!form.checkValidity()) {
-      status.textContent = 'Please fill in your name, business, phone, email and tick the consent box.';
-      status.classList.add('err');
-      form.querySelector(':invalid')?.focus();
-      return;
-    }
-    const data = Object.fromEntries(new FormData(form));
-    if (data.company_website) return; // bot
-    delete data.company_website;
-    data.consent = true;
-    data.source = 'mgsynergy.co.uk';
-    data.submitted_at = new Date().toISOString();
-    const btn = form.querySelector('button');
-    btn.disabled = true; btn.textContent = 'Sending…';
-    try {
-      if (!webhook) throw new Error('No webhook configured');
-      // Sent as a plain form post (no CORS pre-check needed)
-      const res = await fetch(webhook, { method: 'POST', body: new URLSearchParams(data) });
-      if (!res.ok) throw new Error(res.status);
-      form.reset();
-      status.textContent = "Thanks — we've got your message. Check your email for a reply.";
-      status.classList.add('ok');
-    } catch {
-      status.textContent = 'Sorry, that didn\'t send. Please email info@mgsynergy.co.uk instead.';
-      status.classList.add('err');
-    } finally {
-      btn.disabled = false; btn.textContent = 'Send';
-    }
-  });
-</script>

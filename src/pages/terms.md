@@ -34,7 +34,7 @@ You agree to:
 4.1 Prices are as shown in your proposal. We are not VAT registered, so no VAT is charged. If that changes, we'll give you 30 days' notice.
 4.2 **Growth Kit setup fees** are invoiced on acceptance and payable before work starts. Payment for web and app builds is set out in section 7.
 4.3 **Monthly fees** are invoiced monthly in advance and due within 7 days of the invoice date, by bank transfer or card.
-4.4 Each package includes a monthly text allowance (Starter 200, Growth 500, Pro 800). Extra texts are charged at 6p each, invoiced the following month.
+4.4 Each package includes a monthly text allowance (Starter 200, Growth 500, Pro 800). Extra texts are charged at 10p each, invoiced the following month.
 4.5 If any invoice is unpaid 7 days after its due date, we may pause your service until it's paid. We may also charge statutory interest under the Late Payment of Commercial Debts (Interest) Act 1998.
 4.6 We may change monthly prices with 30 days' written notice, but not during your minimum term.
 
