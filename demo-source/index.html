@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MG Synergy Growth Kit — Demo</title>
+<style>
+@font-face{font-family:"Work Sans";font-weight:400;src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:500;src:url(fonts/work-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:600;src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:700;src:url(fonts/work-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:800;src:url(fonts/work-sans-latin-800-normal.woff2) format("woff2")}
+/* MG Synergy brand: red #E30613, blue #0075A0, charcoal #2C3338 */
+:root{--bg:#f7f7f7;--card:#fff;--ink:#2c3338;--mute:#5f676d;--line:#e3e4e6;--red:#e30613;--redd:#b8050f;--redt:#fdecec;--blue:#0075a0;--bluet:#e5f1f6;--good:#1a7f4b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Work Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{height:34px;width:auto;display:block}
+.brand b{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.01em;padding-left:12px;border-left:1px solid var(--line)}
+.tag{color:var(--mute);margin-top:4px;font-size:14px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--mute);font:inherit;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:18px}
+.hero::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--red) 0 50%,var(--blue) 50% 100%)}
+.hero h1{margin:0 0 6px;font-size:26px;font-weight:700;letter-spacing:-.02em}.hero p{margin:0;opacity:.88;max-width:720px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.list{display:flex;flex-direction:column;gap:10px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:inherit;width:100%}
+.sc:hover{border-color:var(--blue)}.sc.on{border:2px solid var(--red);padding:13px 15px}
+.ico{width:38px;height:38px;border-radius:10px;background:var(--redt);display:grid;place-items:center;flex:none}
+.ico svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc b{display:block;font-size:15px;font-weight:600}.sc small{color:var(--mute);display:block;margin-top:2px;font-size:13px}
+.out{font-size:12px;color:var(--good);font-weight:600;margin-top:4px}
+.phoneWrap{position:sticky;top:16px}
+.phone{background:#15181b;border-radius:38px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.screen{background:#f2f2f7;border-radius:28px;height:600px;display:flex;flex-direction:column;overflow:hidden;color:#111}
+.sbar{display:flex;justify-content:space-between;padding:10px 20px 4px;font-size:12px;font-weight:600}
+.chead{text-align:center;padding:6px 10px 10px;border-bottom:1px solid #ddd;background:#f7f7f9}
+.av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;margin:0 auto 3px;font-weight:700}
+.chead b{font-size:13px}.chead div{font-size:11px;color:#777}
+.msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:80%;padding:8px 12px;border-radius:18px;font-size:14px;line-height:1.35;animation:pop .25s ease-out;white-space:pre-line}
+.m.in{background:#e5e5ea;align-self:flex-start;border-bottom-left-radius:5px}
+.m.out{background:#0a84ff;color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.sys{align-self:center;font-size:11px;color:#8a8a8e;text-align:center;padding:4px 8px;animation:pop .25s}
+.call{align-self:center;background:#fff;border:1px solid #ddd;border-radius:14px;padding:8px 14px;font-size:13px;color:#d70015;font-weight:600;animation:pop .25s}
+.typing{align-self:flex-start;background:#e5e5ea;border-radius:18px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#999;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.stars{font-size:22px;color:#f5a524;letter-spacing:2px}
+.owner{background:var(--bluet);border:1px solid #b9dbe8;color:#00506e;border-radius:12px;padding:8px 12px;font-size:12px;align-self:stretch;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.pc{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--redd)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.illus{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+section{margin-top:26px}
+h2{font-size:19px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}.sub{color:var(--mute);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.f label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}.f input{width:100%}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.r{border-radius:14px;padding:14px;background:var(--bg);border:1px solid var(--line)}
+.r b{display:block;font-size:26px;letter-spacing:-.02em}.r span{font-size:12px;color:var(--mute)}
+.r.big{background:var(--ink);color:#fff;border:0}.r.big span{color:#cfd5d9}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.p.best{border:2px solid var(--red)}.p .price{font-size:24px;font-weight:800}.p .price small{font-size:13px;color:var(--mute);font-weight:500}
+.p ul{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:14px}.p li{margin:3px 0}
+.badge{align-self:flex-start;background:var(--redt);color:var(--red);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+footer{margin-top:30px;color:var(--mute);font-size:13px;text-align:center}
+/* End card used for the video */
+#endcard{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;opacity:0;transition:opacity .6s}
+#endcard.show{display:flex}#endcard.vis{opacity:1}
+#endcard img{width:440px;height:auto}
+#endcard h3{margin:10px 0 0;font-size:34px;font-weight:700;color:var(--ink)}
+#endcard .url{color:var(--red);font-weight:600;font-size:22px}
+#endcard .small{color:var(--mute);font-size:15px}
+#endcard .bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,var(--red) 0 50%,var(--blue) 50% 100%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="brand"><img src="logo.svg" alt="MG Synergy"><b>Growth Kit</b></div><div class="tag">More bookings, repeat customers and reviews, on autopilot</div></div>
+  <div class="ctrl">
+    <div class="seg" id="mode"><button data-m="garage" class="on">Garage / MOT</button><button data-m="barber">Barber / Salon</button></div>
+    <input id="biz" placeholder="Business name" maxlength="40" aria-label="Business name">
+  </div>
+</header>
+
+<div class="hero"><h1 id="heroT"></h1><p id="heroP"></p></div>
+
+<div class="grid">
+  <div><div class="list" id="list"></div></div>
+  <div class="phoneWrap">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span id="clock">9:41</span><span>●●●● 5G</span></div>
+      <div class="chead"><div class="av" id="av">B</div><b id="cname">Business</b><div id="csub">Text message</div></div>
+      <div class="msgs" id="msgs"><div class="sys">Pick an automation on the left to see it in action.</div></div>
+    </div></div>
+    <div class="pc"><button class="btn" id="play">▶ Play</button><button class="btn ghost" id="all">Play all</button></div>
+    <div class="illus">Example conversations and figures for illustration.</div>
+  </div>
+</div>
+
+<section>
+  <h2>What is this costing you right now?</h2>
+  <p class="sub">Put in your own rough numbers. Nothing is saved or sent.</p>
+  <div class="card">
+    <div class="calc" id="calcIn"></div>
+    <div class="res" id="calcOut"></div>
+    <div class="note">These are estimates, based on the numbers you enter.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Packages</h2>
+  <p class="sub">Monthly plans with a one-off setup fee. 3-month minimum, then month to month.</p>
+  <div class="pk" id="pk"></div>
+</section>
+
+<footer>MG Synergy · St Mellons, Cardiff · info@mgsynergy.co.uk · mgsynergy.co.uk</footer>
+</div>
+
+<div id="endcard"><img src="logo.svg" alt="MG Synergy"><h3>Book a free 15-minute call</h3><div class="url">mgsynergy.co.uk</div><div class="small">Set up in 7 days · No new software to learn · Cardiff-based</div><div class="bar"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const IC={
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l6 6M21 3l-6 6"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+ star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+ cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
+ back:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+};
+let mode="garage",cur=0,timer=[],playingAll=false;
+const B=()=>($("biz").value.trim()||(mode==="garage"?"Barry Motors":"Fade Lab Barbers"));
+function slug(){return B().toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,18)||"yourbusiness"}
+
+const DATA={
+ garage:{
+  heroT:()=>`Stop losing customers to directories and missed calls`,
+  heroP:()=>`Directory sites list rival garages right next to you and send MOT reminders in their own name. These automations win those customers back for ${B()}.`,
+  sc:[
+   {t:"Missed-call text-back",d:"Under a car and can't answer? The caller gets a text within seconds.",o:"Saves jobs that would ring the next garage",ic:"phone",c:"Unknown number",s:[
+     ["call","📞 Missed call from 07700 900123 · 10:42"],
+     ["sys","Automation fires instantly"],
+     ["out",()=>`Hi, sorry we missed your call at ${B()}! We're probably under a car. Reply with what you need, or book an MOT or service here: book.${slug()}.co.uk`],
+     ["in","Hi mate, need an MOT on a Golf this week, any space Thursday?"],
+     ["out","Thursday we've got 9:00, 11:30 or 14:00. Reply 1, 2 or 3 to book."],
+     ["in","2"],
+     ["out",()=>`Booked ✅ Thursday 11:30, MOT for the Golf. ${B()}. We'll text a reminder the day before.`],
+     ["owner",()=>`Owner alert: new MOT booked from a missed call · Thu 11:30 · added to diary`]]},
+   {t:"MOT reminders in your name",d:"Customers get a text when their MOT is due, from you, not a directory.",o:"Repeat customers every single year",ic:"bell",c:"",s:[
+     ["sys","Automatic · 4 weeks before the MOT due date"],
+     ["out",()=>`Hi Sarah, it's ${B()}. The MOT on your Fiesta (WX19 ***) is due on 14 Dec. Want us to book you in? Reply YES and we'll send times.`],
+     ["in","Yes please"],
+     ["out","Great! Mon 2nd: 9:00 or 15:00 · Wed 4th: 10:30. Reply 1, 2 or 3."],
+     ["in","3"],
+     ["out",()=>`All booked for Wed 4th at 10:30 ✅ Free re-test included if needed. See you then! ${B()}`],
+     ["owner",()=>`This month: 38 reminders sent · 27 booked back (71%)`]]},
+   {t:"Google reviews on autopilot",d:"After each job, a friendly text asks for a review. Happy customers go to Google; problems come to you.",o:"More stars, top of 'MOT near me'",ic:"star",c:"",s:[
+     ["sys","Automatic · 2 hours after the car is collected"],
+     ["out",()=>`Thanks for choosing ${B()} today, Dave! How did we do? Reply with a number from 1 to 5.`],
+     ["in","5"],
+     ["out",()=>`Brilliant, thank you! 🙏 Would you mind sharing that on Google? It really helps a local garage: g.page/${slug()}/review`],
+     ["sys","Scores of 1–3 go to the owner privately instead, so you can put it right first"],
+     ["owner","This month: 22 new Google reviews · average 4.9★"]]}
+  ],
+  calc:[["Missed calls per week","mc",8],["% of those who go elsewhere","lost",50],["Average job value (£)","job",120],["MOT customers per year","mot",400],["Extra % who come back with reminders","ret",15],["MOT price (£)","motp",54.85]],
+  out:v=>{const missed=v.mc*v.lost/100*v.job*52,rem=v.mot*v.ret/100*v.motp;return [["Lost from missed calls / year",missed],["Extra MOTs from reminders / year",rem],["Total opportunity / year",missed+rem,true]]}
+ },
+ barber:{
+  heroT:()=>`Keep the chairs full: more regulars, more reviews, more new faces`,
+  heroP:()=>`You've earned the reviews on Fresha or Booksy. These automations bring clients back on time and show ${B()} off where people actually look: Google, Instagram and TikTok.`,
+  sc:[
+   {t:"'Time for a trim?' rebooking",d:"Regulars get a nudge a few weeks after each cut, before they drift to another shop.",o:"Regulars come back sooner",ic:"cut",c:"",s:[
+     ["sys","Automatic · 4 weeks after the last visit"],
+     ["out",()=>`Hey Jay 👋 It's been 4 weeks since your skin fade at ${B()}. Time for a tidy-up? Grab a slot here: book.${slug()}.co.uk`],
+     ["in","Yeah go on, Saturday morning?"],
+     ["out","Sat: 9:15 or 10:45 with Leon. Reply 1 or 2."],
+     ["in","1"],
+     ["out",()=>`Locked in ✅ Sat 9:15 with Leon. See you then! ${B()}`],
+     ["owner","This month: 64 nudges · 41 rebooked · average gap between cuts down from 6.5 to 4.8 weeks"]]},
+   {t:"Google reviews on autopilot",d:"Turn happy clients into Google stars, so new people find you, not the shop down the road.",o:"Top of 'barber near me'",ic:"star",c:"",s:[
+     ["sys","Automatic · 1 hour after the appointment"],
+     ["out",()=>`Thanks for coming in today, Mo! How was your cut at ${B()}? Reply with a number from 1 to 5 ✂️`],
+     ["in","5 🔥"],
+     ["out",()=>`Love that! Would you drop us a quick Google review? Takes 20 seconds: g.page/${slug()}/review 🙏`],
+     ["sys","Scores of 1–3 go to the owner privately instead"],
+     ["owner","This month: 35 new Google reviews · now showing in the top 3 on Maps"]]},
+   {t:"Missed-call text-back",d:"Mid-cut and can't answer? The caller gets your booking link straight away.",o:"No more lost bookings",ic:"phone",c:"Unknown number",s:[
+     ["call","📞 Missed call from 07700 900456 · 15:10"],
+     ["out",()=>`Hey! Sorry we missed you at ${B()}. We're mid-cut ✂️ Book online in 30 seconds: book.${slug()}.co.uk, or reply here and we'll get back to you.`],
+     ["in","Do you do walk-ins today?"],
+     ["out","Today's full, but tomorrow there's 11:00 and 13:30 free. Want one?"],
+     ["owner","Owner alert: missed call answered automatically"]]},
+   {t:"Win-back texts",d:"Clients who haven't been in for a while get a friendly nudge with a reason to come back.",o:"Lapsed clients back in the chair",ic:"back",c:"",s:[
+     ["sys","Automatic · 10 weeks since the last visit"],
+     ["out",()=>`Hey Callum, it's been a while! We miss you at ${B()} 💈 Book this week and your beard trim's on us: book.${slug()}.co.uk`],
+     ["in","Go on then, Friday after work?"],
+     ["out","Fri: 17:30 or 18:15 with Dan. Reply 1 or 2."],
+     ["in","2"],
+     ["out",()=>`Booked ✅ Fri 18:15 with Dan, beard trim included. ${B()}`],
+     ["owner","This month: 19 win-back texts · 7 lapsed clients rebooked"]]}
+  ],
+  calc:[["Regular clients","cl",250],["Weeks between cuts now","now",6],["Weeks between cuts with nudges","after",5],["Average cut price (£)","price",18],["New clients a month from Google","nw",8],["New client average first-year value (£)","nv",120]],
+  out:v=>{const extra=v.cl*(52/Math.max(v.after,1)-52/Math.max(v.now,1))*v.price,newc=v.nw*12*v.nv;return [["Extra visits from regulars / year",extra],["Value of new clients / year",newc],["Total opportunity / year",extra+newc,true]]}
+ }
+};
+const PK=[["Starter","49","£295 setup",["Missed-call text-back","Google review requests","Up to 200 texts/month"]],
+ ["Growth","99","£495 setup",["Everything in Starter","Appointment, MOT & rebook reminders","Instant replies to web enquiries","Monthly results report","Up to 500 texts/month"],true],
+ ["Pro","179","£995 setup",["Everything in Growth","Win-back texts to lapsed customers","1-page website or refresh","Monthly report + review call","Up to 800 texts/month"]]];
+
+function renderAll(){const D=DATA[mode];
+ $("heroT").textContent=D.heroT();$("heroP").textContent=D.heroP();
+ $("list").innerHTML=D.sc.map((s,i)=>`<button class="sc${i===cur?" on":""}" data-i="${i}"><div class="ico"><svg viewBox="0 0 24 24">${IC[s.ic]}</svg></div><div><b>${esc(s.t)}</b><small>${esc(s.d)}</small><div class="out">✓ ${esc(s.o)}</div></div></button>`).join("");
+ document.querySelectorAll(".sc").forEach(b=>b.onclick=()=>{playingAll=false;cur=+b.dataset.i;renderAll();play()});
+ $("pk").innerHTML=PK.map(([n,p,setup,f,best])=>`<div class="p${best?" best":""}">${best?'<span class="badge">Most popular</span>':""}<b>${n}</b><div class="price">£${p}<small> / month + ${setup}</small></div><ul>${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+ $("calcIn").innerHTML=D.calc.map(([l,k,v])=>`<div class="f"><label for="c_${k}">${esc(l)}</label><input id="c_${k}" type="number" min="0" step="any" value="${v}"></div>`).join("");
+ D.calc.forEach(([,k])=>$("c_"+k).oninput=calc);calc();
+ $("cname").textContent=B();$("av").textContent=B()[0].toUpperCase();
+}
+function calc(){const D=DATA[mode],v={};D.calc.forEach(([,k])=>v[k]=Math.max(0,parseFloat($("c_"+k).value)||0));
+ $("calcOut").innerHTML=D.out(v).map(([l,n,big])=>`<div class="r${big?" big":""}"><b>£${Math.round(n).toLocaleString("en-GB")}</b><span>${esc(l)}</span></div>`).join("")}
+function clear(){timer.forEach(clearTimeout);timer=[]}
+function add(html){const m=$("msgs");m.insertAdjacentHTML("beforeend",html);m.scrollTop=m.scrollHeight}
+function play(){clear();const s=DATA[mode].sc[cur];$("msgs").innerHTML="";window.__done=false;
+ $("cname").textContent=s.c||B();$("av").textContent=(s.c?"?":B()[0]).toUpperCase();$("csub").textContent=s.c?"Missed call":"Text message";
+ let t=300;s.s.forEach(([k,txt])=>{const x=typeof txt==="function"?txt():txt;
+  if(k==="out"||k==="in"){const typ=k==="out";timer.push(setTimeout(()=>{if(typ)add('<div class="typing" id="ty" style="align-self:flex-end;background:#cfe3ff"><i></i><i></i><i></i></div>');else add('<div class="typing" id="ty"><i></i><i></i><i></i></div>')},t));t+=900;
+   timer.push(setTimeout(()=>{const ty=$("ty");if(ty)ty.remove();add(`<div class="m ${k}">${esc(x)}${k==="in"&&x.trim()[0]==="5"?'<div class="stars">★★★★★</div>':""}</div>`)},t));t+=Math.min(1800,500+x.length*12)}
+  else{timer.push(setTimeout(()=>add(`<div class="${k}">${esc(x)}</div>`),t));t+=1100}});
+ timer.push(setTimeout(()=>{if(playingAll){const n=DATA[mode].sc.length;if(cur<n-1){cur++;renderAll();play()}else{playingAll=false;window.__done=true}}else window.__done=true},t+1800))}
+$("play").onclick=()=>{playingAll=false;play()};
+$("all").onclick=()=>{playingAll=true;cur=0;renderAll();play()};
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;cur=0;playingAll=false;clear();document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b));renderAll();$("msgs").innerHTML='<div class="sys">Pick an automation on the left to see it in action.</div>'});
+$("biz").oninput=()=>{renderAll()};
+function tick(){const d=new Date();$("clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}tick();setInterval(tick,30000);
+window.showEnd=()=>{const e=$("endcard");e.classList.add("show");requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("vis")))};
+renderAll();
+</script>
+</body>
+</html>
