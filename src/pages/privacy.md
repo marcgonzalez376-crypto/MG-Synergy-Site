@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Legal.astro
 title: Privacy Policy
-updated: 30 November 2026
+updated: 8 December 2026
 ---
 
 # Privacy Policy
 
-**Last updated: 30 November 2026**
+**Last updated: 8 December 2026**
 
 This policy explains how MG Synergy ("MG Synergy", "we", "us") collects and uses personal data when you visit mgsynergy.co.uk, contact us, or become a client.
 

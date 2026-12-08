@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Legal.astro
 title: Cookie Policy
-updated: 30 November 2026
+updated: 8 December 2026
 ---
 
 # Cookie Policy
 
-**Last updated: 30 November 2026**
+**Last updated: 8 December 2026**
 
 ## The short version
 
