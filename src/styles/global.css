@@ -90,6 +90,8 @@ details p { margin-top: 8px; color: var(--muted); }
 .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
 .check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
 .form a { color: var(--ink); }
+.form .muted, .form .opt { color: var(--muted); }
+.opt { font-weight: 400; }
 .hp { position: absolute; left: -9999px; }
 .form-status { font-size: 14px; min-height: 20px; }
 .form-status.ok { color: var(--signal); font-weight: 600; }
