@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MG Synergy email signature</title>
+<style>
+body{margin:0;background:#F4F4F5;font:16px/1.5 Arial,Helvetica,sans-serif;color:#2C3338}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+p.lead{margin:0 0 20px;color:#566170}
+.card{background:#fff;border:1px solid #E3E4E6;border-radius:12px;padding:20px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 12px}
+button{font:600 15px Arial,Helvetica,sans-serif;background:#E30613;color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+button.alt{background:#2C3338}
+.done{margin-left:10px;color:#1a7f37;font-size:14px}
+ol{padding-left:20px;margin:8px 0 0}li{margin:4px 0}
+pre{white-space:pre-wrap;background:#F7F7F7;border-radius:8px;padding:12px;font:14px/1.5 Arial,Helvetica,sans-serif;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MG Synergy email signature</h1>
+  <p class="lead">Copy the signature below and paste it into your email app's signature settings.</p>
+
+  <div class="card">
+    <h2>Signature (laptop: Outlook, Mac Mail, webmail)</h2>
+    <div id="sig" style="padding:8px 0 16px">
+<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
+  <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#2C3338;padding:0 0 14px">Kind regards,</td></tr>
+  <tr><td style="border-top:1px solid #E3E4E6;padding:16px 0 0">
+    <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
+      <td style="padding:0 18px 0 0;vertical-align:middle;border-right:2px solid #E30613">
+        <a href="https://www.mgsynergy.co.uk"><img src="https://www.mgsynergy.co.uk/email-logo.png" width="150" height="35" alt="MG Synergy" style="display:block;border:0"></a>
+      </td>
+      <td style="padding:0 0 0 18px;vertical-align:middle">
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#2C3338">Marc Gonzalez</div>
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#566170;padding:2px 0 6px">Founder, MG Synergy &middot; Cardiff</div>
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px">
+          <a href="https://www.mgsynergy.co.uk" style="color:#2C3338;text-decoration:none">mgsynergy.co.uk</a> &nbsp;|&nbsp;
+          <a href="mailto:info@mgsynergy.co.uk" style="color:#2C3338;text-decoration:none">info@mgsynergy.co.uk</a><br>
+          <a href="https://calendly.com/mgsynergy-cardiff/free-call" style="color:#E30613;text-decoration:none;font-weight:bold">Book a free 15-minute call</a> &nbsp;|&nbsp;
+          <a href="https://www.instagram.com/mgsynergy.uk/" style="color:#E30613;text-decoration:none">Instagram</a> &nbsp;|&nbsp;
+          <a href="https://www.facebook.com/profile.php?id=100067647828827" style="color:#E30613;text-decoration:none">Facebook</a>
+        </div>
+      </td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;color:#566170;padding:14px 0 0">Missed-call text-back, Google reviews and reminder texts for local businesses &middot; Websites &amp; apps</td></tr>
+</table>
+    </div>
+    <button id="copyRich" type="button">Copy signature</button><span class="done" id="richDone" role="status"></span>
+    <ol>
+      <li><b>Outlook (Mac/Windows):</b> Settings &rarr; Signatures &rarr; New &rarr; paste &rarr; set as default for new messages and replies.</li>
+      <li><b>Outlook on the web:</b> Settings &rarr; Mail &rarr; Compose and reply &rarr; paste &rarr; Save.</li>
+      <li><b>IONOS webmail:</b> Settings &rarr; Signatures &rarr; HTML/rich editor &rarr; paste.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Phone version (Outlook app on iPhone)</h2>
+    <pre id="plain">Kind regards,
+
+Marc Gonzalez
+Founder, MG Synergy · Cardiff
+mgsynergy.co.uk | info@mgsynergy.co.uk
+Book a free call: calendly.com/mgsynergy-cardiff/free-call</pre>
+    <button id="copyPlain" class="alt" type="button">Copy phone signature</button><span class="done" id="plainDone" role="status"></span>
+    <ol><li>Outlook app &rarr; your picture &rarr; Settings (cog) &rarr; Signature &rarr; turn off "Per account" if shown &rarr; paste.</li></ol>
+  </div>
+</div>
+<script>
+{
+  const sig = document.getElementById('sig');
+  async function copyRich() {
+    const html = sig.innerHTML, text = sig.innerText;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([text], {type: 'text/plain'})})]);
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(sig);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand('copy'); s.removeAllRanges();
+    }
+    document.getElementById('richDone').textContent = 'Copied - now paste it into your signature settings';
+  }
+  async function copyPlain() {
+    const t = document.getElementById('plain').innerText;
+    try { await navigator.clipboard.writeText(t); } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('plain'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+    }
+    document.getElementById('plainDone').textContent = 'Copied';
+  }
+  document.getElementById('copyRich').addEventListener('click', copyRich);
+  document.getElementById('copyPlain').addEventListener('click', copyPlain);
+}
+</script>
+</body>
+</html>
