@@ -50,11 +50,13 @@ pre{white-space:pre-wrap;background:#F7F7F7;border-radius:8px;padding:12px;font:
   <tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;color:#566170;padding:14px 0 0">Missed-call text-back, Google reviews and reminder texts for local businesses &middot; Websites &amp; apps</td></tr>
 </table>
     </div>
-    <button id="copyRich" type="button">Copy signature</button><span class="done" id="richDone" role="status"></span>
+    <button id="copyRich" type="button">Copy signature</button>
+    <button id="copyHtml" class="alt" type="button">Copy HTML code</button><span class="done" id="richDone" role="status"></span>
+    <p style="font-size:14px;color:#566170;margin:10px 0 0">If the logo or colours disappear when you paste, use <b>Copy HTML code</b> instead and paste it into the editor's code view (the <b>&lt;&gt;</b> button).</p>
     <ol>
       <li><b>Outlook (Mac/Windows):</b> Settings &rarr; Signatures &rarr; New &rarr; paste &rarr; set as default for new messages and replies.</li>
       <li><b>Outlook on the web:</b> Settings &rarr; Mail &rarr; Compose and reply &rarr; paste &rarr; Save.</li>
-      <li><b>IONOS webmail:</b> Settings &rarr; Signatures &rarr; HTML/rich editor &rarr; paste.</li>
+      <li><b>IONOS webmail:</b> Settings &rarr; Signatures &rarr; Add &rarr; click <b>&lt;&gt;</b> (code view) &rarr; paste the <b>HTML code</b> &rarr; set position to <b>above quoted text</b> &rarr; Save.</li>
     </ol>
   </div>
 
@@ -92,7 +94,15 @@ Book a free call: calendly.com/mgsynergy-cardiff/free-call</pre>
     }
     document.getElementById('plainDone').textContent = 'Copied';
   }
+  async function copyHtml() {
+    const code = sig.innerHTML.trim();
+    try { await navigator.clipboard.writeText(code); } catch (e) {
+      const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    document.getElementById('richDone').textContent = 'HTML copied - paste it into the code view (<>)';
+  }
   document.getElementById('copyRich').addEventListener('click', copyRich);
+  document.getElementById('copyHtml').addEventListener('click', copyHtml);
   document.getElementById('copyPlain').addEventListener('click', copyPlain);
 }
 </script>
