@@ -47,6 +47,7 @@ We only share data with suppliers who help us run the business, under contracts 
 | Supabase | Secure database for leads and client data | UK / EU region |
 | Twilio | Sending and receiving text messages | US / global |
 | Calendly | Booking calls with us | US (with safeguards) |
+| Web3Forms | Delivering messages sent through our website contact form to our inbox | EU / US (with safeguards) |
 | Stripe (if you pay by card) | Payments | UK / EU / US |
 
 We never sell your data or share it for marketing.
