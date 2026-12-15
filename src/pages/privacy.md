@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Legal.astro
 title: Privacy Policy
-updated: 8 December 2026
+updated: 15 December 2026
 ---
 
 # Privacy Policy
 
-**Last updated: 8 December 2026**
+**Last updated: 15 December 2026**
 
 This policy explains how MG Synergy ("MG Synergy", "we", "us") collects and uses personal data when you visit mgsynergy.co.uk, contact us, or become a client.
 
@@ -23,6 +23,7 @@ For the personal data described in this policy, we are the **controller**. When 
 | From | Data | Why |
 |---|---|---|
 | Call bookings and enquiries | Name, business name, phone, email, service you're interested in, anything you tell us when booking or emailing | To arrange and hold your call and reply to your enquiry |
+| Customer Leak Check on our website | Your answers about your business, your name and email, and your business name and phone number if you add them. Nothing is sent to us until you press the button to send it | To send the plan you asked for and reply to you. If you tick the box, to send occasional tips by email |
 | Clients | Contact details of your staff, billing details, business information, call and booking data needed to run your Growth Kit | To deliver the service, invoice you, and report results |
 | Website visitors | Anonymous usage statistics (pages viewed, device type, country) via Cloudflare Web Analytics. No cookies, no personal profile | To understand how the site is used |
 | Email | Anything you send to us | To reply and keep a record of our conversation |
@@ -33,6 +34,7 @@ We do not collect special category data and we do not knowingly collect data fro
 
 - **Contract** — to deliver the services you've signed up to, or to take steps you've asked for before signing up (e.g. a quote).
 - **Legitimate interests** — to reply to enquiries, follow up with business contacts, keep our systems secure and improve our services. We balance these against your rights and you can object at any time.
+- **Consent** — to send you occasional tips by email, only if you ticked the box. You can unsubscribe at any time.
 - **Legal obligation** — to keep financial records for HMRC.
 
 ## 4. Who we share data with
@@ -47,14 +49,16 @@ We only share data with suppliers who help us run the business, under contracts 
 | Supabase | Secure database for leads and client data | UK / EU region |
 | Twilio | Sending and receiving text messages | US / global |
 | Calendly | Booking calls with us | US (with safeguards) |
-| Web3Forms | Delivering messages sent through our website contact form to our inbox | EU / US (with safeguards) |
+| Web3Forms | Delivering messages sent through our website forms to our inbox | EU / US (with safeguards) |
+| Anthropic (Claude) | Helping us draft replies to emails and enquiries. Marc checks every reply before it is sent | US (with safeguards) |
+| GitHub | Running the software that prepares those draft replies | US (with safeguards) |
 | Stripe (if you pay by card) | Payments | UK / EU / US |
 
 We never sell your data or share it for marketing.
 
 ## 5. International transfers
 
-Some suppliers (Cloudflare, Twilio, Stripe) may process data outside the UK. Where they do, we rely on UK adequacy regulations (including the UK Extension to the EU–US Data Privacy Framework) or the UK International Data Transfer Addendum to protect it.
+Some suppliers (such as Cloudflare, Twilio, Stripe, Anthropic and GitHub) may process data outside the UK. Where they do, we rely on UK adequacy regulations (including the UK Extension to the EU–US Data Privacy Framework) or the UK International Data Transfer Addendum to protect it.
 
 ## 6. How long we keep it
 

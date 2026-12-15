@@ -1,0 +1,168 @@
+---
+// Customer Leak Check: replaces the old contact form (same Web3Forms inbox).
+// The old form lives on as the "Just send a message" option.
+// Deep links for social posts: /#missed-calls, /#no-shows, /#few-reviews, /#quiet-quotes ...
+const { formKey, cal } = Astro.props;
+const preview = import.meta.env.PUBLIC_LEAK_PREVIEW === '1'; // preview builds never send anything
+---
+<section id="contact" class="section on-ink">
+  <div class="wrap split lc" style="align-items:start">
+    <div class="stack">
+      <h2>Where is your business losing customers?</h2>
+      <p class="lead">Answer three quick questions and see your likely fix straight away. No email needed to see it.</p>
+      <svg class="lc-bucket" viewBox="0 0 320 320" aria-hidden="true">
+<defs><clipPath id="lc-in"><path d="M62 92H258L234 268H86Z"/></clipPath></defs>
+<path d="M66 88C70 6 250 6 254 88" fill="none" stroke="#9AA6B2" stroke-width="8"/>
+<path d="M54 84H266L240 276H80Z" fill="#E9EDF1"/><path d="M190 84H266L240 276H180Z" fill="#CBD3DB"/>
+<g clip-path="url(#lc-in)"><g id="lc-water"><path d="M40 112q18-12 36 0t36 0 36 0 36 0 36 0 36 0 36 0V420H40Z" fill="#2F6FA7"/><path d="M190 108H300V420H180Z" fill="#245985"/></g></g>
+<rect x="46" y="76" width="228" height="18" rx="9" fill="#E30613"/><rect x="180" y="76" width="94" height="18" rx="9" fill="#B8050F"/>
+<g fill="#2C3338"><circle class="lc-hole" cx="112" cy="222" r="11"/><circle class="lc-hole" cx="208" cy="190" r="11"/><circle class="lc-hole" cx="160" cy="246" r="11"/></g>
+<g fill="none" stroke="#6FB1E6" stroke-width="9" stroke-linecap="round"><path class="lc-drip" d="M112 224Q76 236 66 316"/><path class="lc-drip" d="M208 192Q258 206 270 316"/><path class="lc-drip" d="M160 248Q166 270 166 316"/></g>
+<g><g class="lc-plug"><circle cx="112" cy="222" r="17" fill="#157A55"/><path d="M104 222l6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></g><g class="lc-plug"><circle cx="208" cy="190" r="17" fill="#157A55"/><path d="M200 190l6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></g><g class="lc-plug"><circle cx="160" cy="246" r="17" fill="#157A55"/><path d="M152 246l6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></g></g>
+</svg>
+      <div class="btn-row"><a class="btn btn-primary" href={cal} target="_blank" rel="noopener">Book a free call</a></div>
+      <p class="small muted">Or email <a class="em" data-e="ku.oc.ygrenysgm@ofni" href="/privacy#1-who-we-are">info [at] mgsynergy.co.uk</a></p>
+    </div>
+    <div class="lc-tool" id="lc" data-key={formKey} data-cal={cal} data-preview={preview ? '1' : ''}>
+      <div class="lc-prog" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="lc-body"><noscript>Please email us or book a free call using the links on this page.</noscript></div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.lc-bucket { width: 100%; max-width: 300px; margin: 8px auto; }
+.lc-hole, .lc-plug, .lc-drip { opacity: 0; }
+.lc-hole.on, .lc-plug.on, .lc-drip.on { opacity: 1; }
+.lc-drip.on { stroke-dasharray: 16 9; animation: lc-d .7s linear infinite; }
+@keyframes lc-d { to { stroke-dashoffset: -25; } }
+#lc-water { transition: transform .6s; }
+.lc-tool { background: #fff; color: var(--ink); border-radius: var(--r-md); padding: clamp(18px, 3vw, 32px); min-height: 500px; display: flex; flex-direction: column; scroll-margin-top: 88px; min-width: 0; }
+.lc-tool a:not(.btn) { color: var(--ink); }
+.lc-tool :focus-visible { outline: 3px solid var(--navy-600); }
+.lc-tool .muted { color: var(--muted); }
+#lc-body { display: flex; flex-direction: column; flex: 1; }
+.lc-prog { display: flex; gap: 6px; margin-bottom: 8px; }
+.lc-prog i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.lc-prog i.on { background: var(--amber); }
+.lc-tool h3 { font-size: clamp(23px, 3vw, 28px); line-height: 1.15; font-weight: 700; margin: 10px 0 6px; outline: 0; }
+.lc-tool h4 { font-size: 18px; line-height: 1.3; margin: 0; }
+.lc-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.lc-opt { min-height: 56px; padding: 10px 14px; text-align: left; background: #fff; border: 1.5px solid #C5CAD0; border-radius: var(--r-md); color: var(--ink); font: 600 16px/1.25 var(--sans); cursor: pointer; }
+.lc-opt:hover { border-color: var(--ink); }
+.lc-opt[aria-pressed=true] { border-color: var(--amber); background: var(--amber-tint); }
+.lc-opt b { color: var(--amber); float: right; font-size: 14px; }
+.lc-tool .field { margin-top: 14px; }
+.lc-tool .field input, .lc-tool .field select, .lc-tool .field textarea { width: 100%; border-color: #8A929C; }
+.lc-tool output { display: block; font-size: 26px; line-height: 1.3; font-weight: 700; color: var(--amber); }
+.lc-tool input[type=range] { width: 100%; min-height: 44px; accent-color: var(--amber); }
+.lc-tool .check { margin-top: 14px; }
+.lc-tool .check input { accent-color: var(--amber); }
+.lc-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 20px; }
+.lc-lnk { background: none; border: 0; padding: 10px 0; min-height: 44px; font: 600 15px var(--sans); color: var(--ink); text-decoration: underline; cursor: pointer; }
+.lc-cost { background: var(--ink); color: #fff; border-radius: var(--r-md); padding: 16px 18px; margin: 14px 0; }
+.lc-cost strong { display: block; font-size: clamp(30px, 5vw, 40px); line-height: 1.1; }
+.lc-cost span { color: var(--muted-on-ink); font-size: 14px; line-height: 20px; display: block; }
+.lc-fix { border-top: 1px solid var(--line); padding: 12px 0; }
+.lc-ask { background: var(--amber-tint); border-radius: var(--r-md); padding: 18px; margin-top: 10px; }
+.lc-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 0 14px; }
+.lc-ask .btn { margin: 16px 0 10px; }
+.lc-err { color: var(--error); font-weight: 600; min-height: 24px; }
+.lc-ok { color: var(--signal); font-weight: 600; margin-top: 8px; }
+@media (max-width: 720px) { .lc-bucket { max-width: 130px; margin: 0; } .lc-tool { min-height: 0; } .lc-opts { gap: 8px; } .lc-opt { padding: 10px; font-size: 15px; } .lc-opt b { float: none; display: block; } }
+@media (prefers-reduced-motion: reduce) { .lc-drip.on { animation: none; } #lc-water { transition: none; } }
+</style>
+
+<script>
+// @ts-nocheck
+const root = document.getElementById('lc');
+if (root) {
+const $ = (i) => document.getElementById('lc-' + i);
+const E = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const gbp = (n) => '£' + Math.round(n).toLocaleString('en-GB');
+const BIZ=['Garage or MOT centre','Barber or hair salon','Beauty or nails','Plumber or electrician','Builder or roofer','Cleaner','Dog groomer','Something else'];
+// kit: 1 Starter, 2 Growth, 0 = quoted after a call. m = times a month. r = share that would have booked (stated to the visitor).
+const L={
+'missed-calls':{n:'Missed calls',kit:1,q:'How many calls do you miss in a typical week?',max:30,d:4,m:52/12,r:.25,a:'if 1 in 4 missed callers would have booked',f:'When you can\'t pick up, the caller gets a text in your name within moments, so they reply to you instead of ringing the next place.'},
+'no-shows':{n:'No-shows',kit:2,q:'How many no-shows do you get in a typical week?',max:20,d:2,m:52/12,r:1,a:'if none of those slots get refilled',f:'Automatic reminders go out before each appointment, so fewer people forget and you get time to refill a gap.'},
+'not-returning':{n:'Customers not coming back',kit:2,q:'How many regulars drift away in a typical month?',max:40,d:5,m:1,r:.25,a:'if 1 in 4 would have rebooked with a nudge',f:'A friendly text goes out when they\'re due, such as an MOT or their next trim, so they book back in with you.'},
+'quiet-quotes':{n:'Quotes going quiet',kit:0,q:'How many quotes go quiet in a typical month?',max:40,d:4,m:1,r:.25,a:'if 1 in 4 would have said yes after a follow-up',f:'Open quotes get a polite follow-up text, so good jobs aren\'t lost because someone forgot to reply.'},
+'few-reviews':{n:'Too few reviews',kit:1,q:'Roughly how many Google reviews do you have?',c:['None yet','1 to 20','21 to 100','More than 100','Not sure'],f:'Every customer gets a review request after the job, so happy people actually leave one.'},
+'not-found':{n:'Not being found online',kit:0,q:'How do most new customers find you now?',c:['Word of mouth','Google','Social media','A directory','Not sure'],f:'A clear Google profile and a simple website with a booking or enquiry form, so people searching nearby can find and contact you.'},
+'too-much-admin':{n:'Too much admin',kit:0,q:'How many hours a week go on admin?',c:['Under 2','2 to 5','6 to 10','More than 10','Not sure'],f:'We find the job you repeat most, such as chasing, copying or replying, and automate that one first.'},
+'something-else':{n:'Something else',kit:0,q:'How often does it happen?',c:['Every day','Most weeks','Now and then'],f:'Tell us what\'s going on and Marc will look at it personally before suggesting anything.'}};
+const KIT = { 1: 'Starter plan: £49 a month, plus £295 one-off setup', 2: 'Growth plan: £99 a month, plus £495 one-off setup' };
+const TOPICS = ['Growth Kit (missed calls, reviews, reminders)', 'A website', 'An app', 'Something else'];
+const fresh = () => ({ step: 1, biz: '', leaks: [], other: '', num: null, val: 80, ans: '', name: '', email: '', tips: false, sent: false, business: '', phone: '', topic: '', msg: '', extra: false, bot: false });
+let s = fresh(), busy = false;
+const main = () => L[s.leaks[0]];
+const num = () => s.num ?? main().d;
+const lost = () => { const l = main(); return l?.max ? Math.round(num() * l.m * l.r * s.val / 10) * 10 : 0; };
+const head = (t, p) => `<h3 tabindex="-1" id="lc-q">${t}</h3>${p ? `<p class="small muted">${p}</p>` : ''}`;
+const opt = (o) => `<span class="opt">${o}</span>`;
+const input = (k, label, attrs = '') => `<label class="field" for="lc-${k}"><span>${label}</span><input id="lc-${k}" data-f="${k}" ${attrs} value="${E(s[k])}"></label>`;
+const who = () => `<div class="lc-two">${input('name', 'Your name', 'autocomplete="name" maxlength="100"')}${input('email', 'Email', 'type="email" autocomplete="email" maxlength="150"')}</div>`;
+const more = () => `<div class="lc-two">${input('business', 'Business name ' + opt('(optional)'), 'autocomplete="organization" maxlength="120"')}${input('phone', 'Phone ' + opt('(optional)'), 'type="tel" autocomplete="tel" maxlength="30"')}</div>`;
+const trap = '<input type="checkbox" id="lc-bot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
+const errLine = '<p class="lc-err" id="lc-err" role="alert"></p>';
+const V = {
+  1: () => head('What do you do?', 'Question 1 of 3') + `<div class="lc-opts">${BIZ.map((b) => `<button type="button" class="lc-opt" data-biz="${E(b)}" aria-pressed="${s.biz === b}">${E(b)}</button>`).join('')}</div><div class="lc-row"><span></span><button type="button" class="lc-lnk" data-go="quick">Just send a message instead</button></div>`,
+  2: () => head("What's costing you customers?", 'Question 2 of 3. Tap your biggest problem first, then up to two more.') + `<div class="lc-opts">${Object.entries(L).map(([k, l]) => { const i = s.leaks.indexOf(k); return `<button type="button" class="lc-opt" data-leak="${k}" aria-pressed="${i >= 0}">${i >= 0 ? `<b>${['Biggest', '2nd', '3rd'][i]}</b>` : ''}${l.n}</button>`; }).join('')}</div>${s.leaks.includes('something-else') ? `<label class="field" for="lc-other">What's the problem?<textarea id="lc-other" data-f="other" maxlength="500">${E(s.other)}</textarea></label>` : ''}${errLine}<div class="lc-row"><button type="button" class="lc-lnk" data-go="1">Back</button><button type="button" class="btn btn-primary" data-go="3">Next</button></div>`,
+  3: () => { const l = main(); return head(l.q, 'Question 3 of 3. A rough guess is fine.') + (l.max
+    ? `<div style="margin-top:14px"><output id="lc-on">${num()}</output><input type="range" id="lc-num" min="0" max="${l.max}" value="${num()}" aria-label="${E(l.q)}"></div><label class="field" for="lc-val">What's a typical job worth?</label><output id="lc-ov">${gbp(s.val)}</output><input type="range" id="lc-val" min="10" max="1000" step="10" value="${s.val}">`
+    : `<div class="lc-opts">${l.c.map((c) => `<button type="button" class="lc-opt" data-ans="${E(c)}" aria-pressed="${s.ans === c}">${E(c)}</button>`).join('')}</div>`) + `${errLine}<div class="lc-row"><button type="button" class="lc-lnk" data-go="2">Back</button><button type="button" class="btn btn-primary" data-go="4">Show my result</button></div>`; },
+  4: () => { const l = main(), c = lost(), k = Math.max(...s.leaks.map((x) => L[x].kit)), q = s.leaks.some((x) => !L[x].kit);
+    return head(`Your biggest leak: ${l.n.toLowerCase()}`) + (c ? `<div class="lc-cost"><span>That could be costing you around</span><strong>${gbp(c)} a month</strong><span>Based on your numbers, ${l.a}. It's a guide, not a promise.</span></div>` : '')
+      + s.leaks.map((x) => `<div class="lc-fix"><h4>${L[x].n}</h4><p>${L[x].f}</p></div>`).join('')
+      + `<p class="lc-fix"><strong>Likely fit:</strong> ${k ? KIT[k] : 'a fixed price, agreed after a free call'}${k && q ? '. Anything outside the kit is quoted separately' : ''}.</p>`
+      + (s.sent ? done() : `<form class="lc-ask" id="lc-plan" novalidate><h4>Want this as a plan?</h4><p>Marc will check your answers and email a plan for your business within one working day.</p>${who()}${trap}<label class="check" for="lc-tips"><input type="checkbox" id="lc-tips" ${s.tips ? 'checked' : ''}><span>Also send me occasional tips on winning more work. Unsubscribe any time.</span></label><button class="btn btn-primary">Email me my plan</button><p class="small muted">We'll save your answers and use your details to send your plan and reply to you. See our <a href="/privacy">privacy policy</a>.</p>${errLine}</form>`)
+      + `<div class="lc-row"><button type="button" class="lc-lnk" data-go="${s.sent ? 'reset' : 3}">${s.sent ? 'Start again' : 'Back'}</button></div>`; },
+  quick: () => head('Send us a message', "We'll reply within one working day.") + (s.sent
+    ? `<p class="lc-ok">Thanks, your message has been sent. We'll reply within one working day.</p><div class="lc-row"><button type="button" class="lc-lnk" data-go="reset">Start again</button></div>`
+    : `<form id="lc-plan" novalidate>${who()}${more()}${trap}<label class="field" for="lc-topic">What can we help with?<select id="lc-topic" data-f="topic"><option value="">Choose one</option>${TOPICS.map((t) => `<option ${s.topic === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="field" for="lc-msg">Your message<textarea id="lc-msg" data-f="msg" maxlength="2000" placeholder="Tell us a bit about your business and what you'd like to fix.">${E(s.msg)}</textarea></label><p class="small muted" style="margin-top:10px">We'll only use your details to reply to you. See our <a href="/privacy">privacy policy</a>.</p>${errLine}<div class="lc-row"><button type="button" class="lc-lnk" data-go="1">Take the 3-question check</button><button class="btn btn-primary">Send message</button></div></form>`),
+};
+const done = () => `<div class="lc-ask" id="lc-done"><h4 tabindex="-1">Thanks, ${E(s.name)}. We've got your answers.</h4>${s.extra ? `<p class="lc-ok">Got it, we've added those details.</p>` : `<p>Marc will email your plan within one working day. Want to help us make it more useful?</p><form id="lc-more" novalidate>${more()}<button class="btn btn-secondary">Add these details</button>${errLine}</form>`}<p><a class="btn btn-primary" style="margin:6px 0 0" href="${E(root.dataset.cal)}" target="_blank" rel="noopener">Book a free 15-minute call</a></p></div>`;
+
+// One line, so the reply assistant and the acknowledgement email both pick it all up.
+const answers = () => { const l = main(); return ['Leak Check - please send my plan', `Business type: ${s.biz}`, `Problems, biggest first: ${s.leaks.map((x) => L[x].n).join(', ')}`, s.leaks.includes('something-else') ? `In their words: ${s.other.trim().replace(/\s+/g, ' ')}` : '', l.max ? `${l.q} ${num()}. Typical job: ${gbp(s.val)}. Shown as possibly costing ${gbp(lost())} a month` : `${l.q} ${s.ans}`, `Tips by email: ${s.tips ? 'YES, opted in' : 'no'}`].filter(Boolean).join(' | '); };
+async function post(data) {
+  if (root.dataset.preview) return;
+  const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: root.dataset.key, from_name: 'mgsynergy.co.uk', ...data }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.success) throw new Error('send failed');
+}
+function art() { const n = s.leaks.length, fixed = s.step === 4; ['.lc-hole', '.lc-drip', '.lc-plug'].forEach((c, j) => document.querySelectorAll(c).forEach((e, i) => e.classList.toggle('on', i < n && (j === 2 ? fixed : !fixed)))); $('water').style.transform = `translateY(${fixed ? 0 : n * 34}px)`; }
+function draw(move) { $('body').innerHTML = V[s.step](); root.querySelectorAll('.lc-prog i').forEach((e, i) => e.classList.toggle('on', s.step !== 'quick' && i < s.step)); art(); if (move) { $('q').focus({ preventScroll: true }); const t = root.getBoundingClientRect().top; if (t < 70 || t > innerHeight * .6) root.scrollIntoView({ block: 'start' }); } }
+const err = (m, id) => { $('err').textContent = m; if (id) $(id).focus(); };
+function pick(k) { const i = s.leaks.indexOf(k), was = s.leaks[0]; if (i >= 0) s.leaks.splice(i, 1); else if (s.leaks.length < 3) s.leaks.push(k); else return err("That's three already. Tap one to remove it first."); if (s.leaks[0] !== was) { s.num = null; s.ans = ''; } draw(); root.querySelector(`[data-leak="${k}"]`).focus({ preventScroll: true }); }
+root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || busy) return; const d = b.dataset;
+  if (d.biz) { s.biz = d.biz; s.step = 2; draw(true); }
+  else if (d.leak) pick(d.leak);
+  else if (d.ans) { s.ans = d.ans; draw(); root.querySelector('[data-ans][aria-pressed=true]').focus({ preventScroll: true }); }
+  else if (d.go) {
+    if (d.go === '3' && s.step === 2) { if (!s.leaks.length) return err('Pick at least one problem first.'); if (s.leaks.includes('something-else') && !s.other.trim()) return err('Tell us briefly what the problem is.', 'other'); }
+    if (d.go === '4' && !main().max && !s.ans) return err('Pick the closest answer.');
+    if (d.go === 'reset') s = fresh(); else s.step = d.go === 'quick' ? 'quick' : +d.go;
+    draw(true);
+  } });
+root.addEventListener('input', (e) => { const t = e.target; if (t.dataset.f) s[t.dataset.f] = t.value; if (t.id === 'lc-num') { s.num = +t.value; $('on').textContent = t.value; } if (t.id === 'lc-val') { s.val = +t.value; $('ov').textContent = gbp(s.val); } if (t.id === 'lc-tips') s.tips = t.checked; if (t.id === 'lc-bot') s.bot = t.checked; });
+root.addEventListener('submit', async (e) => { e.preventDefault(); if (busy || s.bot) return;
+  const f = e.target, quick = s.step === 'quick', extra = f.id === 'lc-more'; ['name', 'email', 'business', 'phone', 'msg'].forEach((k) => (s[k] = s[k].trim()));
+  const tag = `${s.name}${s.business ? ` (${s.business})` : ''}`; let data;
+  if (extra) { if (!s.business && !s.phone) return err('Add a business name or phone number.', 'business'); data = { subject: `Leak Check extra details - ${tag}`, name: s.name, email: s.email, business: s.business, phone: s.phone }; } // no "Website enquiry" here, so no second acknowledgement
+  else {
+    if (!s.name) return err('Add your name.', 'name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email)) return err('Check your email address, such as name@business.co.uk.', 'email');
+    if (quick && !s.topic) return err('Choose what we can help with.', 'topic');
+    if (quick && !s.msg) return err('Add a short message.', 'msg');
+    data = quick ? { subject: `Website enquiry: ${s.topic} - ${tag}`, name: s.name, business: s.business, email: s.email, phone: s.phone, interest: s.topic, message: s.msg }
+      : { subject: `Website enquiry: Leak Check, ${main().n} - ${tag}`, name: s.name, email: s.email, interest: s.leaks.some((x) => L[x].kit) ? TOPICS[0] : TOPICS[3], message: answers() };
+  }
+  const btn = f.querySelector('button:not([type=button])'), label = btn.textContent; busy = true; btn.disabled = true; btn.textContent = 'Sending...'; err('');
+  try { await post(data); if (extra) s.extra = true; else s.sent = true; draw(); const d = $('done') || root; d.scrollIntoView({ block: 'nearest' }); (d.querySelector('h4') || $('q')).focus({ preventScroll: true }); }
+  catch { err("Sorry, that didn't send. Please try again, or email info@mgsynergy.co.uk."); }
+  finally { busy = false; btn.disabled = false; btn.textContent = label; } });
+const fromHash = () => { const k = location.hash.slice(1); if (L[k]) { s = fresh(); s.leaks = [k]; draw(); root.scrollIntoView({ block: 'start' }); } };
+draw(); fromHash(); addEventListener('hashchange', fromHash);
+}
+</script>
