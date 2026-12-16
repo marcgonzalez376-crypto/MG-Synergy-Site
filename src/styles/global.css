@@ -131,3 +131,8 @@ details.involved strong { color: var(--ink); }
 
 .sectors { list-style: none; padding: 0; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .sectors li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15px; }
+
+/* closing strip */
+.talk { padding: 32px 0; }
+.talk .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
+.talk h2 { font-size: 26px; margin-bottom: 4px; }
