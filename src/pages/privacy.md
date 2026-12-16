@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Legal.astro
 title: Privacy Policy
-updated: 15 December 2026
+updated: 16 December 2026
 ---
 
 # Privacy Policy
 
-**Last updated: 15 December 2026**
+**Last updated: 16 December 2026**
 
 This policy explains how MG Synergy ("MG Synergy", "we", "us") collects and uses personal data when you visit mgsynergy.co.uk, contact us, or become a client.
 
@@ -29,6 +29,12 @@ For the personal data described in this policy, we are the **controller**. When 
 | Email | Anything you send to us | To reply and keep a record of our conversation |
 
 We do not collect special category data and we do not knowingly collect data from children.
+
+### How we use AI
+
+We use an AI tool, Claude (made by Anthropic), to help draft our email replies and Leak Check plans. To do that, it's given your message or Leak Check answers, including your name and contact details if they're in the message. Marc reads and checks every draft before it's sent to you. The AI doesn't make decisions about you.
+
+If you fill in a form on our website, you'll also get a standard automatic email to confirm we've received it. If you'd rather we didn't use AI for your enquiry, book a free call instead of using the form.
 
 ## 3. Our lawful bases
 
